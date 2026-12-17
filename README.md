@@ -2,10 +2,15 @@
 
 **Local-First Reproducible Computational Science & Cryptographic RO-Crate Provenance Workbench**
 
+[![Live Website](https://img.shields.io/badge/Website-sciforge.workers.dev-0b5e6f.svg)](https://sciforge.shobhitvats1122.workers.dev)
+[![CI](https://github.com/shobhitvats/sciforge/actions/workflows/ci.yml/badge.svg)](https://github.com/shobhitvats/sciforge/actions/workflows/ci.yml)
+[![Release: v5.2.0](https://img.shields.io/badge/Release-v5.2.0-047857.svg)](https://github.com/shobhitvats/sciforge/releases/tag/v5.2.0)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB.svg)](pyproject.toml)
 [![Benchmarks: 157/157 L4](https://img.shields.io/badge/Benchmarks-157%2F157%20Level%204-10b981.svg)](docs/portfolio/architecture-and-benchmarks.md)
 [![OS: Linux | macOS | Windows](https://img.shields.io/badge/OS-Linux%20%7C%20macOS%20%7C%20Windows-0ea5e9.svg)](docs/getting-started/linux-macos.md)
+
+**[Live Website](https://sciforge.shobhitvats1122.workers.dev)** · **[Enterprise Early Access](https://sciforge.shobhitvats1122.workers.dev/#early-access)** · **[Pre-Built Releases](https://github.com/shobhitvats/sciforge/releases/tag/v5.2.0)** · **[Benchmarks](docs/portfolio/architecture-and-benchmarks.md)** · **[Good First Plugins](docs/guides/good-first-plugins.md)**
 
 SciForge is a clean-room, **zero-login**, cross-platform scientific workbench spanning **Computational Biology, Chemistry, Physics, Materials Science, and Data Science**. Ask a research question in plain language or run curated workflows locally—every analysis automatically records SHA-256 dataset checksums, parameter overrides, interactive visualizations, journal-ready Methods/BibTeX drafts, and verifiable **Workflow Run RO-Crate (`WRROC 1.1` + `W3C PROV-O`)** archives.
 
@@ -88,6 +93,8 @@ SciForge follows a transparent **Open-Core** model with a 1-command lossless mig
 | Local Subprocess, OCI Docker & Nextflow Execution | **Included** | Included + **SLURM HPC Arrays & Distributed `SKIP LOCKED` Fleets** |
 | Storage & Persistence | SQLite WAL + `LocalCASStore` | PostgreSQL 16 + **SigV4 S3 / SeaweedFS / RustFS Multipart** |
 | Team Identity, Approvals & Regulatory Compliance | Solo Local Only | **RBAC, SAML/OIDC SSO, CRO Client Portals, 21 CFR Part 11, WORM SIEM Audit** |
+
+> **Running a multi-user lab, CRO, or institutional HPC cluster?** [Request Enterprise Batch 1 Early Access](https://sciforge.shobhitvats1122.workers.dev/#early-access) or review the full comparison at [sciforge.shobhitvats1122.workers.dev](https://sciforge.shobhitvats1122.workers.dev/#compare).
 
 ---
 
