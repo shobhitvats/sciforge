@@ -10,8 +10,15 @@
 SciForge is a clean-room, **zero-login**, cross-platform scientific workbench spanning **Computational Biology, Chemistry, Physics, Materials Science, and Data Science**. Ask a research question in plain language or run curated workflows locally—every analysis automatically records SHA-256 dataset checksums, parameter overrides, interactive visualizations, journal-ready Methods/BibTeX drafts, and verifiable **Workflow Run RO-Crate (`WRROC 1.1` + `W3C PROV-O`)** archives.
 
 <p align="center">
-  <img src="assets/demo/sciforge-demo.gif" alt="SciForge 4-Step Walkthrough (AI Co-Scientist, 1CRN Execution, Sweeps & Methods, WRROC 1.1)" width="100%" />
+  <img src="assets/demo/sciforge-hero.png" alt="SciForge AI Co-Scientist — Live 1CRN.pdb 3D Structure & Ramachandran Execution" width="100%" />
 </p>
+
+<details>
+<summary>Watch 4-Screen Real UI Walkthrough (Co-Scientist Home · Live 1CRN Run · Modular Studio · WRROC Provenance)</summary>
+<p align="center">
+  <img src="assets/demo/sciforge-demo.gif" alt="SciForge 4-Screen Real UI Walkthrough" width="100%" />
+</p>
+</details>
 
 <p align="center">
   <img src="assets/demo/architecture-overview.svg" alt="SciForge Architecture Overview" width="100%" />

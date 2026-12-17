@@ -30,6 +30,8 @@ EXCLUDE_REL_PATHS = {
     "docs/operations/security-checklist.md",
     "docs/operations/task-board.md",
     "assets/demo/sciforge-linkedin-demo.mp4",
+    "assets/demo/sciforge-linkedin-hero.png",
+    "assets/demo/sciforge-ai-coscientist-photo.png",
     "docs/operations/testing-strategy.md",
     "docs/decisions/architecture-decision-records/ADR-001",
     "docs/decisions/architecture-decision-records/ADR-002",
