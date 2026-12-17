@@ -1,0 +1,64 @@
+apiVersion: sciplatform.io/v1alpha1
+kind: ScientificPlugin
+metadata:
+  key: physics.spectral_fft
+  version: 1.0.0
+  name: Time-Series FFT Power Spectrum & Savitzky-Golay Filtering (CSV/TSV)
+  description: Clean-room Fast Fourier Transform power spectral density, dominant harmonic peak finder, and Savitzky-Golay signal denoising.
+  domain: computational_physics
+  license: Apache-2.0
+  validation:
+    level: 3
+    reference_dataset_ids: ["ref:physics-multi-tone-signal-v1"]
+
+runtime:
+  adapter: local_subprocess
+  image: "ghcr.io/sciplatform/physics-spectral-fft@sha256:cleanroom-v100"
+  entrypoint: ["python", "runner.py"]
+  resources:
+    default_cpus: 1
+    default_memory_mb: 512
+
+inputs:
+  - name: signal_table
+    label: Time-Series Signal CSV/TSV (time, signal columns)
+    formats: ["csv", "tsv"]
+    required: true
+    multiple: false
+
+parameters_schema:
+  type: object
+  properties:
+    window:
+      type: string
+      title: Taper Window Function
+      enum: ["hann", "hamming", "rectangular"]
+      default: "hann"
+      description: Spectral window applied prior to FFT to reduce leakage.
+    savgol_window:
+      type: integer
+      title: Savitzky-Golay Window Length (Odd >= 5)
+      default: 9
+      minimum: 5
+      maximum: 51
+      description: Smoothing window length applied in the time-domain filtered trace.
+    detrend_mean:
+      type: boolean
+      title: Remove DC Offset (Detrend Mean)
+      default: true
+      description: Subtract signal mean before computing power spectral density.
+  additionalProperties: false
+
+outputs:
+  - name: spectral_summary
+    filename: spectral_summary.json
+    format: json
+    role: metrics
+  - name: power_spectrum
+    filename: power_spectrum.csv
+    format: csv
+    role: table
+  - name: spectrum_plot
+    filename: spectrum_plot.plotly.json
+    format: json
+    role: visualization

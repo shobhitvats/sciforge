@@ -1,0 +1,65 @@
+apiVersion: sciplatform.io/v1alpha1
+kind: ScientificPlugin
+metadata:
+  key: chem.mol_descriptors
+  version: 1.0.0
+  name: Molecular Descriptors, Drug-Likeness & Fingerprint Similarity (SMILES/SDF/MOL)
+  description: Clean-room RDKit cheminformatics descriptor computation (MW, LogP, TPSA, HBD/HBA, QED, Lipinski Ro5) and Morgan Tanimoto similarity.
+  domain: computational_chemistry
+  license: Apache-2.0
+  validation:
+    level: 4
+    reference_dataset_ids: ["rdkit:canonical-25-mols"]
+
+runtime:
+  adapter: local_subprocess
+  image: "ghcr.io/sciplatform/chem-mol-descriptors@sha256:cleanroom-v100"
+  entrypoint: ["python", "runner.py"]
+  resources:
+    default_cpus: 1
+    default_memory_mb: 512
+
+inputs:
+  - name: molecules_file
+    label: Small Molecules Dataset (SMILES, SDF, or MOL)
+    formats: ["smiles", "sdf", "mol"]
+    required: true
+    multiple: false
+
+parameters_schema:
+  type: object
+  properties:
+    reference_smiles:
+      type: string
+      title: Reference Compound SMILES (Tanimoto Similarity)
+      default: "CC(=O)Oc1ccccc1C(=O)O"
+      description: Reference SMILES used to compute Morgan fingerprint Tanimoto similarity (default Aspirin).
+    morgan_radius:
+      type: integer
+      title: Morgan Fingerprint Radius
+      default: 2
+      minimum: 1
+      maximum: 4
+      description: Atom neighborhood radius (2 corresponds to ECFP4-like fingerprints).
+    lipinski_max_violations:
+      type: integer
+      title: Maximum Allowed Lipinski Violations
+      default: 1
+      minimum: 0
+      maximum: 4
+      description: Threshold for flagging compounds as Lipinski Rule-of-5 compliant.
+  additionalProperties: false
+
+outputs:
+  - name: chem_summary
+    filename: chem_summary.json
+    format: json
+    role: metrics
+  - name: molecular_descriptors
+    filename: molecular_descriptors.csv
+    format: csv
+    role: table
+  - name: chem_space_plot
+    filename: chem_space_plot.plotly.json
+    format: json
+    role: visualization

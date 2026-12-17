@@ -1,0 +1,86 @@
+apiVersion: sciplatform.io/v1alpha1
+kind: ScientificPlugin
+metadata:
+  key: physics.ode_solver
+  version: 1.0.0
+  name: Dynamical Systems & Initial-Value ODE Integrator (JSON Config)
+  description: Clean-room adaptive SciPy solve_ivp numerical integrator with Hamiltonian/mass invariant drift verification and phase-space plotting.
+  domain: computational_physics
+  license: Apache-2.0
+  validation:
+    level: 4
+    reference_dataset_ids: ["analytical:dho-exact", "invariant:lotka-volterra-hamiltonian"]
+
+runtime:
+  adapter: local_subprocess
+  image: "ghcr.io/sciplatform/physics-ode-solver@sha256:cleanroom-v100"
+  entrypoint: ["python", "runner.py"]
+  resources:
+    default_cpus: 1
+    default_memory_mb: 512
+
+inputs:
+  - name: config_file
+    label: Initial Condition & System Parameters (JSON)
+    formats: ["json"]
+    required: true
+    multiple: false
+
+parameters_schema:
+  type: object
+  properties:
+    system_type:
+      type: string
+      title: Dynamical System
+      enum: ["damped_harmonic_oscillator", "lotka_volterra", "lorenz_attractor", "michaelis_menten"]
+      default: "damped_harmonic_oscillator"
+      description: Differential equation system integrated over [0, t_end].
+    solver_method:
+      type: string
+      title: ODE Integration Method
+      enum: ["DOP853", "RK45", "Radau"]
+      default: "DOP853"
+      description: SciPy solve_ivp integration scheme.
+    t_end:
+      type: number
+      title: End Simulation Time
+      default: 10.0
+      minimum: 0.1
+      maximum: 500.0
+      description: Upper integration time boundary starting from t=0.
+    num_points:
+      type: integer
+      title: Trajectory Sample Points
+      default: 200
+      minimum: 20
+      maximum: 2000
+      description: Uniformly spaced evaluation timestamps along the trajectory.
+    rtol:
+      type: number
+      title: Relative Tolerance
+      default: 0.00000001
+      minimum: 0.000000000001
+      maximum: 0.01
+      description: Relative integration error tolerance passed to solve_ivp.
+    atol:
+      type: number
+      title: Absolute Tolerance
+      default: 0.0000000001
+      minimum: 0.00000000000001
+      maximum: 0.01
+      description: Absolute integration error tolerance passed to solve_ivp.
+  additionalProperties: false
+
+outputs:
+  - name: physics_summary
+    filename: physics_summary.json
+    format: json
+    role: metrics
+  - name: trajectory
+    filename: trajectory.csv
+    format: csv
+    role: table
+  - name: phase_trajectory
+    filename: phase_trajectory.plotly.json
+    format: json
+    role: visualization

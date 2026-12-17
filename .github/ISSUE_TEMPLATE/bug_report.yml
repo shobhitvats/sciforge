@@ -1,0 +1,32 @@
+name: Bug Report
+description: Report a reproducible error on Linux, macOS, Windows, WSL2, or Docker
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Linux (native)
+        - macOS (Intel)
+        - macOS (Apple Silicon)
+        - Windows 10/11 (native PowerShell/bat)
+        - Windows WSL2 (Ubuntu)
+        - Docker / Compose
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Concise description of the error or unexpected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce & logs
+      placeholder: Paste terminal output, adapter used, and workflow/dataset format.
+    validations:
+      required: true

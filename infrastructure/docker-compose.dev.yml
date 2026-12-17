@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sciplatform-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sciplatform}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sciplatform_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-sciplatform}
+    command: ["postgres", "-c", "shared_buffers=256MB", "-c", "max_connections=50"]
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sciplatform}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

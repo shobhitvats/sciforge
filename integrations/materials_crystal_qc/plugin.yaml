@@ -1,0 +1,74 @@
+apiVersion: sciplatform.io/v1alpha1
+kind: ScientificPlugin
+metadata:
+  key: materials.crystal_qc
+  version: 1.0.0
+  name: Crystal Unit-Cell Geometry, Density & Simulated PXRD (CIF)
+  description: Clean-room Gemmi + NumPy crystallographic symmetry expansion, density, minimum interatomic distance, and Bragg PXRD pattern simulator.
+  domain: materials_science
+  license: Apache-2.0
+  validation:
+    level: 4
+    reference_dataset_ids: ["crystallography:analytical-20-cells"]
+
+runtime:
+  adapter: local_subprocess
+  image: "ghcr.io/sciplatform/materials-crystal-qc@sha256:cleanroom-v100"
+  entrypoint: ["python", "runner.py"]
+  resources:
+    default_cpus: 1
+    default_memory_mb: 512
+
+inputs:
+  - name: crystal_file
+    label: Crystal Structure (IUCr CIF)
+    formats: ["cif"]
+    required: true
+    multiple: false
+
+parameters_schema:
+  type: object
+  properties:
+    wavelength_angstrom:
+      type: number
+      title: X-Ray Wavelength (Angstrom)
+      default: 1.5406
+      minimum: 0.2
+      maximum: 5.0
+      description: Incident X-ray wavelength (1.5406 A for Cu K-alpha).
+    two_theta_min:
+      type: number
+      title: Minimum 2-Theta (deg)
+      default: 10.0
+      minimum: 1.0
+      maximum: 160.0
+      description: Lower Bragg diffraction angle bound (degrees).
+    two_theta_max:
+      type: number
+      title: Maximum 2-Theta (deg)
+      default: 80.0
+      minimum: 5.0
+      maximum: 175.0
+      description: Upper Bragg diffraction angle bound (degrees).
+    max_hkl_index:
+      type: integer
+      title: Maximum Miller Index |h, k, l|
+      default: 4
+      minimum: 1
+      maximum: 8
+      description: Miller index search bound in reciprocal lattice space.
+  additionalProperties: false
+
+outputs:
+  - name: crystal_summary
+    filename: crystal_summary.json
+    format: json
+    role: metrics
+  - name: pxrd_peaks
+    filename: pxrd_peaks.csv
+    format: csv
+    role: table
+  - name: pxrd_pattern
+    filename: pxrd_pattern.plotly.json
+    format: json
+    role: visualization

@@ -1,0 +1,59 @@
+apiVersion: sciplatform.io/v1alpha1
+kind: ScientificPlugin
+metadata:
+  key: materials.birch_murnaghan_eos
+  version: 1.0.0
+  name: 3rd-Order Birch-Murnaghan Equation of State Fitter (CSV/TSV)
+  description: Clean-room SciPy nonlinear curve fitter extracting equilibrium cell volume V0, minimum energy E0, bulk modulus B0 (GPa), and B0' from Energy-Volume DFT curves.
+  domain: materials_science
+  license: Apache-2.0
+  validation:
+    level: 3
+    reference_dataset_ids: ["ref:si-diamond-eos-ev-v1"]
+
+runtime:
+  adapter: local_subprocess
+  image: "ghcr.io/sciplatform/materials-birch-murnaghan-eos@sha256:cleanroom-v100"
+  entrypoint: ["python", "runner.py"]
+  resources:
+    default_cpus: 1
+    default_memory_mb: 512
+
+inputs:
+  - name: ev_curve
+    label: Energy vs Volume Table (CSV/TSV with volume_a3, energy_ev)
+    formats: ["csv", "tsv"]
+    required: true
+    multiple: false
+
+parameters_schema:
+  type: object
+  properties:
+    initial_b0_prime:
+      type: number
+      title: Initial Guess B0' (Pressure Derivative)
+      default: 4.0
+      minimum: 1.5
+      maximum: 8.0
+      description: Initial starting parameter for third-order Birch-Murnaghan optimization.
+    pressure_grid_points:
+      type: integer
+      title: Fitted Curve Interpolation Points
+      default: 60
+      minimum: 20
+      maximum: 300
+  additionalProperties: false
+
+outputs:
+  - name: eos_summary
+    filename: eos_summary.json
+    format: json
+    role: metrics
+  - name: eos_fitted_curve
+    filename: eos_fitted_curve.csv
+    format: csv
+    role: table
+  - name: eos_plot
+    filename: eos_ev_curve.plotly.json
+    format: json
+    role: visualization

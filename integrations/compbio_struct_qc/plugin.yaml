@@ -1,0 +1,56 @@
+apiVersion: sciplatform.io/v1alpha1
+kind: ScientificPlugin
+metadata:
+  key: compbio.structure_qc
+  version: 1.0.0
+  name: Macromolecular Structure Quality & Backbone Geometry (PDB/mmCIF)
+  description: Clean-room PDB/mmCIF structure inspection via Gemmi computing chain/residue counts, B-factors, and Ramachandran phi/psi angles.
+  domain: computational_biology
+  license: Apache-2.0
+  validation:
+    level: 4
+    reference_dataset_ids: ["rcsb:1CRN", "rcsb:4HHB"]
+
+runtime:
+  adapter: local_subprocess
+  image: "ghcr.io/sciplatform/compbio-struct-qc@sha256:cleanroom-v010"
+  entrypoint: ["python", "runner.py"]
+  resources:
+    default_cpus: 1
+    default_memory_mb: 512
+
+inputs:
+  - name: structure_file
+    label: Protein Structure (PDB or mmCIF)
+    formats: ["pdb", "mmcif"]
+    required: true
+    multiple: false
+
+parameters_schema:
+  type: object
+  properties:
+    include_hetatms:
+      type: boolean
+      title: Include Ligands & HETATM Records
+      default: true
+      description: Include non-polymer ligand and cofactor residues in summary counts.
+    exclude_waters:
+      type: boolean
+      title: Exclude Solvent Waters (HOH)
+      default: true
+      description: Exclude crystallographic water molecules from residue and B-factor metrics.
+  additionalProperties: false
+
+outputs:
+  - name: qc_summary
+    filename: qc_summary.json
+    format: json
+    role: metrics
+  - name: residue_metrics
+    filename: residue_metrics.csv
+    format: csv
+    role: table
+  - name: ramachandran_plot
+    filename: ramachandran_plot.plotly.json
+    format: json
+    role: visualization

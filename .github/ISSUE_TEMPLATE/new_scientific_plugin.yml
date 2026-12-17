@@ -1,0 +1,31 @@
+name: New Scientific Plugin Proposal
+description: Propose or contribute a clean-room scientific plugin with verified reference tests
+title: "[Plugin]: "
+labels: ["plugin", "science"]
+body:
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Scientific Domain
+      options:
+        - Computational Biology
+        - Computational Chemistry
+        - Computational Physics
+        - Materials Science
+        - Scientific Data Science
+    validations:
+      required: true
+  - type: input
+    id: formats
+    attributes:
+      label: Input & Output Formats
+      placeholder: "e.g., pdb -> json metrics + plotly scatter"
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: License & Reference Validation Dataset / DOI
+      description: Confirm permissive Apache-2.0/MIT/BSD dependencies and share benchmark reference values.
+    validations:
+      required: true

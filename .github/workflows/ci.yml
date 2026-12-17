@@ -1,0 +1,65 @@
+name: SciForge CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-and-hygiene:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - run: uv run python scripts/check_hygiene.py
+      - if: matrix.os == 'ubuntu-latest'
+        run: uv run ruff check packages applications integrations tests scripts
+      - if: matrix.os == 'ubuntu-latest'
+        run: uv run mypy packages applications integrations
+      - name: Alembic roundtrip (Linux/macOS)
+        if: runner.os != 'Windows'
+        run: |
+          SCIPLATFORM_DATABASE_URL="sqlite:///$(pwd)/ci_alembic.db" uv run alembic upgrade head
+          SCIPLATFORM_DATABASE_URL="sqlite:///$(pwd)/ci_alembic.db" uv run alembic downgrade base
+          SCIPLATFORM_DATABASE_URL="sqlite:///$(pwd)/ci_alembic.db" uv run alembic upgrade head
+          rm -f ci_alembic.db
+      - name: Launcher dry-run check
+        shell: bash
+        run: |
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./launch.ps1 -Check
+          else
+            ./launch.sh --check
+          fi
+      - run: uv run pytest -v
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: applications/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: applications/web/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  docker-compose-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f infrastructure/docker-compose.oss.yml config -q

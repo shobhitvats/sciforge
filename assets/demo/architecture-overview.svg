@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-label="SciForge Architecture Overview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="420" rx="16" fill="url(#bg)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">
+    SciForge — Local-First Open Core &amp; Enterprise Architecture
+  </text>
+  <text x="36" y="66" fill="#94a3b8" font-family="monospace" font-size="12">
+    Zero-Login Cross-Platform Workbench (Linux · macOS · Windows) | 0-Token Graph Routing (0.054 ms) | WRROC 1.1 Provenance
+  </text>
+
+  <!-- Layer 1: UI + AI -->
+  <rect x="36" y="92" width="276" height="196" rx="12" fill="#0b1220" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="54" y="120" fill="#38bdf8" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">1. Co-Scientist &amp; Studio UI</text>
+  <text x="54" y="144" fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size="12">• React 19 + Vite + Lazy Modules</text>
+  <text x="54" y="166" fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size="12">• Step-by-Step or Auto Orchestration</text>
+  <text x="54" y="188" fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size="12">• CapabilityGraphIndex (123 nodes)</text>
+  <text x="54" y="210" fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size="12">• 0-Token Local / Ollama / BYOK Key</text>
+  <text x="54" y="232" fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size="12">• Plotly + 3D Mol View + SVG DAG</text>
+  <rect x="54" y="248" width="240" height="26" rx="6" fill="#0f2942"/>
+  <text x="66" y="265" fill="#7dd3fc" font-family="monospace" font-size="11">39,670 catalog tokens saved / query</text>
+
+  <!-- Layer 2: Control Plane & Engines -->
+  <rect x="342" y="92" width="276" height="196" rx="12" fill="#0b1220" stroke="#10b981" stroke-width="1.5"/>
+  <text x="360" y="120" fill="#34d399" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">2. Engines &amp; Provenance Core</text>
+  <text x="360" y="144" fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size="12">• 16 Clean-Room Plugins (5 Domains)</text>
+  <text x="360" y="166" fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size="12">• 60 Workflows + 150k Federated Hub</text>
+  <text x="360" y="188" fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size="12">• Parameter Sweeps + Leaderboard</text>
+  <text x="360" y="210" fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size="12">• SHA-256 LocalCAS + SQLite WAL</text>
+  <text x="360" y="232" fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size="12">• WRROC 1.1 + W3C PROV-O + BibTeX</text>
+  <rect x="360" y="248" width="240" height="26" rx="6" fill="#0b3328"/>
+  <text x="372" y="265" fill="#6ee7b7" font-family="monospace" font-size="11">157 / 157 Level-4 Benchmarks Pass</text>
+
+  <!-- Layer 3: Enterprise Extension Seam -->
+  <rect x="648" y="92" width="276" height="196" rx="12" fill="#0b1220" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="666" y="120" fill="#c4b5fd" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">3. Enterprise Seams (Closed)</text>
+  <text x="666" y="144" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="12">• Multi-User RBAC + SAML / OIDC SSO</text>
+  <text x="666" y="166" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="12">• SLURM HPC + Parallel Sweeps</text>
+  <text x="666" y="188" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="12">• S3 / SeaweedFS Multipart Store</text>
+  <text x="666" y="210" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="12">• 21 CFR Part 11 Run Approvals</text>
+  <text x="666" y="232" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="12">• Org Quotas + Platform Collab AI</text>
+  <rect x="666" y="248" width="240" height="26" rx="6" fill="#2e1d4a"/>
+  <text x="678" y="265" fill="#ddd6fe" font-family="monospace" font-size="11">1-Command Lossless OSS Migration</text>
+
+  <!-- Bottom Bar -->
+  <rect x="36" y="312" width="888" height="72" rx="10" fill="#0b1220" stroke="#334155"/>
+  <text x="56" y="340" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600">
+    Cross-Platform OSS Runtime (Apache-2.0): launch.sh (Linux/macOS) · launch.bat (Windows) · docker-compose.oss.yml
+  </text>
+  <text x="56" y="364" fill="#94a3b8" font-family="monospace" font-size="11">
+    Subprocess (Python 3.12) | OCI Docker (--network=none) | Nextflow DSL2 | Exports: HTML · PDF · DOCX · XLSX · LaTeX · .ipynb · RO-Crate
+  </text>
+</svg>

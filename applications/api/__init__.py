@@ -1,0 +1,1 @@
+"""SciPlatform FastAPI application package."""

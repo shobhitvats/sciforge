@@ -1,0 +1,21 @@
+name: Feature Request
+description: Propose a usability improvement, UI workflow, or cross-platform enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Problem & proposed improvement
+      description: What scientific workflow or UX friction does this solve?
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Target Area
+      options:
+        - label: AI Co-Scientist / Graph Router
+        - label: Workflows / Provenance / RO-Crate
+        - label: Cross-Platform Packaging / Launchers
+        - label: Reporting / Visualizations

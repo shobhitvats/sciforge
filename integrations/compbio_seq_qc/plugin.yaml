@@ -1,0 +1,60 @@
+apiVersion: sciplatform.io/v1alpha1
+kind: ScientificPlugin
+metadata:
+  key: compbio.seq_qc
+  version: 1.0.0
+  name: Sequence & Read Quality Control (FASTA/FASTQ)
+  description: Clean-room sequence length, GC content, N-base, and Phred quality inspection for FASTA and FASTQ datasets.
+  domain: computational_biology
+  license: Apache-2.0
+  validation:
+    level: 4
+    reference_dataset_ids: ["nf-core:tiny-fastq", "uniprot:swissprot-sample"]
+
+runtime:
+  adapter: local_subprocess
+  image: "ghcr.io/sciplatform/compbio-seq-qc@sha256:cleanroom-v010"
+  entrypoint: ["python", "runner.py"]
+  resources:
+    default_cpus: 1
+    default_memory_mb: 512
+
+inputs:
+  - name: sequence_file
+    label: Sequence Dataset (FASTA or FASTQ)
+    formats: ["fasta", "fastq"]
+    required: true
+    multiple: false
+
+parameters_schema:
+  type: object
+  properties:
+    min_length:
+      type: integer
+      title: Minimum Sequence Length (bp/aa)
+      default: 20
+      minimum: 1
+      maximum: 100000
+      description: Sequences shorter than this cutoff are flagged as failing length QC.
+    min_mean_phred:
+      type: number
+      title: Minimum Mean Phred Score (FASTQ only)
+      default: 20.0
+      minimum: 0.0
+      maximum: 45.0
+      description: Reads with average Phred quality below this threshold are flagged.
+  additionalProperties: false
+
+outputs:
+  - name: qc_summary
+    filename: qc_summary.json
+    format: json
+    role: metrics
+  - name: sequence_metrics
+    filename: sequence_metrics.csv
+    format: csv
+    role: table
+  - name: qc_plot
+    filename: qc_plot.plotly.json
+    format: json
+    role: visualization

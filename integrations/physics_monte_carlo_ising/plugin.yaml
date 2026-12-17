@@ -1,0 +1,59 @@
+apiVersion: sciplatform.io/v1alpha1
+kind: ScientificPlugin
+metadata:
+  key: physics.monte_carlo_ising
+  version: 1.0.0
+  name: 2D Ising Ferromagnet Metropolis Monte Carlo Simulator (JSON)
+  description: Clean-room 2D square-lattice Ising Metropolis Monte Carlo sweep computing magnetization |M|, energy per spin, specific heat Cv, and magnetic susceptibility across temperature schedules.
+  domain: computational_physics
+  license: Apache-2.0
+  validation:
+    level: 3
+    reference_dataset_ids: ["ref:ising-2d-onsager-tc"]
+
+runtime:
+  adapter: local_subprocess
+  image: "ghcr.io/sciplatform/physics-monte-carlo-ising@sha256:cleanroom-v100"
+  entrypoint: ["python", "runner.py"]
+  resources:
+    default_cpus: 1
+    default_memory_mb: 512
+
+inputs:
+  - name: lattice_config
+    label: Ising Temperature Schedule & Lattice Parameters (JSON)
+    formats: ["json"]
+    required: true
+    multiple: false
+
+parameters_schema:
+  type: object
+  properties:
+    seed:
+      type: integer
+      title: Deterministic PRNG Seed
+      default: 42
+      minimum: 0
+      maximum: 999999
+    sweeps_override:
+      type: integer
+      title: Production Monte Carlo Sweeps (0 = use JSON file value)
+      default: 0
+      minimum: 0
+      maximum: 2000
+      description: Optional override for number of Metropolis sweeps per temperature point.
+  additionalProperties: false
+
+outputs:
+  - name: ising_summary
+    filename: ising_summary.json
+    format: json
+    role: metrics
+  - name: thermodynamic_observables
+    filename: observables_vs_temp.csv
+    format: csv
+    role: table
+  - name: phase_transition_plot
+    filename: phase_transition.plotly.json
+    format: json
+    role: visualization

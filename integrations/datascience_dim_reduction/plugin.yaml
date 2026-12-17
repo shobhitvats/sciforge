@@ -1,0 +1,64 @@
+apiVersion: sciplatform.io/v1alpha1
+kind: ScientificPlugin
+metadata:
+  key: datascience.dim_reduction
+  version: 1.0.0
+  name: Multivariate PCA Projection & K-Means Cluster Discovery (CSV/TSV)
+  description: Clean-room scikit-learn standardization, Principal Component Analysis (PCA), K-Means clustering, and silhouette quality scoring for multivariate tabular data.
+  domain: scientific_data_science
+  license: Apache-2.0
+  validation:
+    level: 3
+    reference_dataset_ids: ["ref:iris-like-multivariate-v1"]
+
+runtime:
+  adapter: local_subprocess
+  image: "ghcr.io/sciplatform/datascience-dim-reduction@sha256:cleanroom-v100"
+  entrypoint: ["python", "runner.py"]
+  resources:
+    default_cpus: 1
+    default_memory_mb: 512
+
+inputs:
+  - name: matrix_table
+    label: Multivariate Numeric Feature Table (CSV/TSV)
+    formats: ["csv", "tsv"]
+    required: true
+    multiple: false
+
+parameters_schema:
+  type: object
+  properties:
+    n_clusters:
+      type: integer
+      title: K-Means Cluster Count (k)
+      default: 3
+      minimum: 2
+      maximum: 10
+      description: Number of unsupervised clusters to partition standardized features into.
+    standardize:
+      type: boolean
+      title: Standardize Features (Zero Mean, Unit Variance)
+      default: true
+      description: Recommended when numeric features span different physical scales.
+    random_seed:
+      type: integer
+      title: Random Seed
+      default: 42
+      minimum: 0
+      maximum: 999999
+  additionalProperties: false
+
+outputs:
+  - name: pca_summary
+    filename: pca_cluster_summary.json
+    format: json
+    role: metrics
+  - name: pca_projection
+    filename: pca_projection.csv
+    format: csv
+    role: table
+  - name: pca_scatter
+    filename: pca_clusters.plotly.json
+    format: json
+    role: visualization

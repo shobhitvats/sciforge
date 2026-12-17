@@ -1,0 +1,60 @@
+apiVersion: sciplatform.io/v1alpha1
+kind: ScientificPlugin
+metadata:
+  key: compbio.enrichment_ora
+  version: 1.0.0
+  name: Functional Pathway Enrichment (Hypergeometric ORA & BH FDR)
+  description: Clean-room Over-Representation Analysis (ORA) computing exact hypergeometric p-values and Benjamini-Hochberg FDR across pathway contingency tables or gene-set annotations.
+  domain: computational_biology
+  license: Apache-2.0
+  validation:
+    level: 3
+    reference_dataset_ids: ["ref:ora-pathway-contingency-v1"]
+
+runtime:
+  adapter: local_subprocess
+  image: "ghcr.io/sciplatform/compbio-enrichment-ora@sha256:cleanroom-v100"
+  entrypoint: ["python", "runner.py"]
+  resources:
+    default_cpus: 1
+    default_memory_mb: 512
+
+inputs:
+  - name: enrichment_table
+    label: Pathway Contingency or Gene-Set Annotation Table (CSV/TSV)
+    formats: ["csv", "tsv"]
+    required: true
+    multiple: false
+
+parameters_schema:
+  type: object
+  properties:
+    fdr_alpha:
+      type: number
+      title: Benjamini-Hochberg FDR Cutoff
+      default: 0.05
+      minimum: 0.0001
+      maximum: 0.5
+      description: False discovery rate significance threshold.
+    min_overlap:
+      type: integer
+      title: Minimum Overlap Gene Count
+      default: 2
+      minimum: 1
+      maximum: 100
+      description: Ignore pathways with fewer overlapping query genes than this threshold.
+  additionalProperties: false
+
+outputs:
+  - name: ora_summary
+    filename: ora_summary.json
+    format: json
+    role: metrics
+  - name: enriched_pathways
+    filename: enriched_pathways.csv
+    format: csv
+    role: table
+  - name: enrichment_plot
+    filename: enrichment_dotplot.plotly.json
+    format: json
+    role: visualization

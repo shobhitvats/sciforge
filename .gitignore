@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Node / Frontend
+node_modules/
+applications/web/dist/
+*.tsbuildinfo
+
+# Local Data & Secrets
+.env
+data/
+*.db
+*.db-shm
+*.db-wal
+.nextflow*
+work/

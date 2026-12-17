@@ -1,0 +1,10 @@
+SciForge Open-Source Workbench
+Copyright 2026 Shobhit Vats
+
+This product includes software developed cleanly from first principles using
+permissively licensed scientific Python and TypeScript/React components
+(FastAPI, SQLAlchemy, Pydantic, Biopython, Gemmi, Polars, SciPy, RDKit,
+scikit-learn, React, Plotly.js).
+
+All bundled benchmark crystallography samples in tests/fixtures/rcsb_cc0/
+are released under CC0 1.0 Universal Public Domain Dedication by RCSB PDB.

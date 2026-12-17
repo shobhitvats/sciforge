@@ -1,0 +1,88 @@
+apiVersion: sciplatform.io/v1alpha1
+kind: ScientificPlugin
+metadata:
+  key: datascience.tabular_ml
+  version: 1.0.0
+  name: Reproducible Supervised ML, Cross-Validation & Permutation Explainability
+  description: Clean-room scikit-learn regression/classification pipelines with deterministic train/test split, k-fold CV, and permutation feature importance.
+  domain: scientific_data_science
+  license: Apache-2.0
+  validation:
+    level: 4
+    reference_dataset_ids: ["sklearn:controlled-regression-classification-20"]
+
+runtime:
+  adapter: local_subprocess
+  image: "ghcr.io/sciplatform/datascience-tabular-ml@sha256:cleanroom-v100"
+  entrypoint: ["python", "runner.py"]
+  resources:
+    default_cpus: 1
+    default_memory_mb: 512
+
+inputs:
+  - name: dataset_table
+    label: Scientific Feature Matrix (CSV or TSV)
+    formats: ["csv", "tsv"]
+    required: true
+    multiple: false
+
+parameters_schema:
+  type: object
+  properties:
+    target_col:
+      type: string
+      title: Target Column Name
+      default: "target"
+      description: Column containing continuous target values (regression) or class labels (classification).
+    task_type:
+      type: string
+      title: ML Task Type
+      enum: ["regression", "classification"]
+      default: "regression"
+      description: Supervised learning objective.
+    model_type:
+      type: string
+      title: Model Family
+      enum: ["linear_ridge", "random_forest"]
+      default: "linear_ridge"
+      description: Estimator architecture inside a leak-free imputation + scaling pipeline.
+    test_size:
+      type: number
+      title: Held-Out Test Fraction
+      default: 0.25
+      minimum: 0.1
+      maximum: 0.5
+      description: Fraction of rows reserved for out-of-sample evaluation.
+    cv_folds:
+      type: integer
+      title: Cross-Validation Folds
+      default: 5
+      minimum: 2
+      maximum: 10
+      description: K-fold cross-validation folds executed on the training split.
+    random_seed:
+      type: integer
+      title: Random Seed
+      default: 42
+      minimum: 0
+      maximum: 999999
+      description: Deterministic RNG seed governing splitting, ensemble fitting, and permutation importance.
+  additionalProperties: false
+
+outputs:
+  - name: ml_summary
+    filename: ml_summary.json
+    format: json
+    role: metrics
+  - name: feature_importance
+    filename: feature_importance.csv
+    format: csv
+    role: table
+  - name: predictions
+    filename: predictions.csv
+    format: csv
+    role: table
+  - name: model_diagnostics
+    filename: model_diagnostics.plotly.json
+    format: json
+    role: visualization

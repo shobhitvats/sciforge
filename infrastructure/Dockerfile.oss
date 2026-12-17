@@ -1,0 +1,51 @@
+FROM node:20-slim AS web-builder
+WORKDIR /web
+COPY applications/web/package*.json ./
+RUN npm ci --no-audit --no-fund
+COPY applications/web/ ./
+RUN npm run build
+
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PATH="/root/.local/bin:${PATH}" \
+    NXF_HOME="/tmp/.nextflow"
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    bash \
+    openjdk-17-jre-headless \
+    && rm -rf /var/lib/apt/lists/* \
+    && curl -s https://get.nextflow.io | bash \
+    && mv nextflow /usr/local/bin/nextflow \
+    && chmod +x /usr/local/bin/nextflow
+
+RUN pip install --no-cache-dir uv
+
+WORKDIR /app
+COPY pyproject.toml uv.lock alembic.ini README.md ./
+COPY packages ./packages
+COPY applications/api ./applications/api
+COPY applications/worker ./applications/worker
+COPY integrations ./integrations
+COPY scripts ./scripts
+COPY --from=web-builder /web/dist ./applications/web/dist
+
+RUN uv sync --frozen --no-dev --python 3.12
+
+ENV SCIPLATFORM_EDITION=oss \
+    SCIPLATFORM_AUTH_MODE=local_single_user \
+    SCIPLATFORM_SERVE_WEB_DIST=true \
+    SCIPLATFORM_DATABASE_URL=sqlite:////app/data/sciplatform.db \
+    SCIPLATFORM_STORAGE_DIR=/app/data/objects \
+    SCIPLATFORM_WORKDIR_ROOT=/app/data/workdirs
+
+RUN mkdir -p /app/data/objects /app/data/workdirs
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=15s --timeout=5s --start-period=15s --retries=3 \
+  CMD curl -fsS http://127.0.0.1:8000/health || exit 1
+
+CMD ["sh", "-c", "uv run alembic upgrade head && (uv run python -m applications.worker.worker &) && exec uv run uvicorn applications.api.main:app --host 0.0.0.0 --port 8000"]

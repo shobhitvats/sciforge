@@ -1,0 +1,70 @@
+apiVersion: sciplatform.io/v1alpha1
+kind: ScientificPlugin
+metadata:
+  key: compbio.msa_phylogeny
+  version: 1.0.0
+  name: Pairwise Sequence Alignment, Distance Matrix & UPGMA Phylogeny (FASTA)
+  description: Clean-room pairwise sequence alignment, Kimura/p-distance matrix calculation, UPGMA clustering, and identity heatmap generation.
+  domain: computational_biology
+  license: Apache-2.0
+  validation:
+    level: 3
+    reference_dataset_ids: ["ref:msa-synthetic-homologs-v1"]
+
+runtime:
+  adapter: local_subprocess
+  image: "ghcr.io/sciplatform/compbio-msa-phylogeny@sha256:cleanroom-v100"
+  entrypoint: ["python", "runner.py"]
+  resources:
+    default_cpus: 1
+    default_memory_mb: 512
+
+inputs:
+  - name: sequences_fasta
+    label: Multi-Sequence FASTA File
+    formats: ["fasta"]
+    required: true
+    multiple: false
+
+parameters_schema:
+  type: object
+  properties:
+    mode:
+      type: string
+      title: Alignment Mode
+      enum: ["global", "local"]
+      default: "global"
+      description: Biopython PairwiseAligner mode used for pairwise identity calculation.
+    match_score:
+      type: number
+      title: Match Score
+      default: 2.0
+      minimum: 0.5
+      maximum: 10.0
+    mismatch_score:
+      type: number
+      title: Mismatch Penalty
+      default: -1.0
+      minimum: -10.0
+      maximum: 0.0
+    clustering_method:
+      type: string
+      title: Hierarchical Clustering Linkage
+      enum: ["average", "single", "complete"]
+      default: "average"
+      description: UPGMA uses average linkage; single and complete are available for comparative sensitivity checks.
+  additionalProperties: false
+
+outputs:
+  - name: phylogeny_summary
+    filename: phylogeny_summary.json
+    format: json
+    role: metrics
+  - name: distance_matrix
+    filename: distance_matrix.csv
+    format: csv
+    role: table
+  - name: identity_heatmap
+    filename: identity_heatmap.plotly.json
+    format: json
+    role: visualization

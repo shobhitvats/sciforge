@@ -1,0 +1,53 @@
+name: SciForge OSS Release Bundle
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package-oss-with-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: applications/web/package-lock.json
+      - run: uv sync --frozen
+      - name: Export clean OSS tree & verify hygiene
+        run: |
+          if [ -f scripts/export_oss_repo.py ]; then
+            uv run python scripts/export_oss_repo.py --out release_bundle --verify
+          else
+            mkdir -p release_bundle
+            git archive HEAD | tar -x -C release_bundle
+            uv run python scripts/check_hygiene.py --root release_bundle --oss-strict --skip-pip-licenses
+          fi
+      - name: Build bundled React UI (zero Node.js needed for end users)
+        working-directory: release_bundle/applications/web
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          rm -rf node_modules
+      - name: Package cross-platform Release archives
+        run: |
+          TAG="${GITHUB_REF_NAME:-v5.2.0}"
+          mv release_bundle "sciforge-${TAG}"
+          tar -czf "sciforge-${TAG}-oss-with-ui.tar.gz" "sciforge-${TAG}"
+          zip -rq "sciforge-${TAG}-oss-with-ui.zip" "sciforge-${TAG}"
+          sha256sum "sciforge-${TAG}-oss-with-ui.tar.gz" "sciforge-${TAG}-oss-with-ui.zip" > SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          files: |
+            sciforge-*-oss-with-ui.tar.gz
+            sciforge-*-oss-with-ui.zip
+            SHA256SUMS.txt

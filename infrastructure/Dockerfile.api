@@ -1,0 +1,30 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+RUN groupadd --system sciplatform && useradd --system --gid sciplatform --create-home sciplatform
+
+WORKDIR /app
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+
+COPY pyproject.toml uv.lock README.md alembic.ini ./
+COPY packages ./packages
+COPY integrations ./integrations
+COPY applications/api ./applications/api
+COPY applications/worker ./applications/worker
+
+RUN uv sync --frozen --no-dev && \
+    mkdir -p /app/data/objects /app/data/workdirs && \
+    chown -R sciplatform:sciplatform /app
+
+ENV PATH="/app/.venv/bin:$PATH"
+
+USER sciplatform
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=15s --timeout=5s --start-period=15s --retries=3 CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+
+CMD ["sh", "-c", "alembic upgrade head && uvicorn applications.api.main:app --host 0.0.0.0 --port 8000"]

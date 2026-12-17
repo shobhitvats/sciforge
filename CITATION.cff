@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "SciForge: Local-First Reproducible Computational Science & RO-Crate Provenance Workbench"
+message: "If you use SciForge in your research or teaching, please cite this software using the metadata below."
+type: software
+authors:
+  - given-names: "Shobhit"
+    family-names: "Vats"
+version: "5.2.0"
+date-released: "2026-12-17"
+license: Apache-2.0
+repository-code: "https://github.com/shobhitvats/sciforge"
+keywords:
+  - reproducible-research
+  - bioinformatics
+  - cheminformatics
+  - materials-science
+  - ro-crate
+  - provenance
+  - nextflow
+  - byok-ai

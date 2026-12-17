@@ -1,0 +1,93 @@
+apiVersion: sciplatform.io/v1alpha1
+kind: ScientificPlugin
+metadata:
+  key: compbio.tabular_stats
+  version: 1.0.0
+  name: Biological Matrix & Differential Expression QC (CSV/TSV)
+  description: Clean-room Polars + SciPy two-group differential statistics, Benjamini-Hochberg FDR control, and interactive volcano plot.
+  domain: computational_biology
+  license: Apache-2.0
+  validation:
+    level: 4
+    reference_dataset_ids: ["nist:strd-summary", "sciplatform:synthetic-de-ground-truth"]
+
+runtime:
+  adapter: local_subprocess
+  image: "ghcr.io/sciplatform/compbio-tabular-stats@sha256:cleanroom-v020"
+  entrypoint: ["python", "runner.py"]
+  resources:
+    default_cpus: 1
+    default_memory_mb: 512
+
+inputs:
+  - name: data_table
+    label: Replicate Quantification Matrix (CSV or TSV)
+    formats: ["csv", "tsv"]
+    required: true
+    multiple: false
+
+parameters_schema:
+  type: object
+  properties:
+    feature_col:
+      type: string
+      title: Feature / Gene Identifier Column
+      default: "feature"
+      description: Column containing unique gene, protein, or metabolite identifiers.
+    group_a_prefix:
+      type: string
+      title: Reference / Control Column Prefix
+      default: "ctrl_"
+      description: Prefix identifying replicate columns in the baseline group (min 2 replicates).
+    group_b_prefix:
+      type: string
+      title: Treatment / Condition Column Prefix
+      default: "treat_"
+      description: Prefix identifying replicate columns in the test group (min 2 replicates).
+    test_method:
+      type: string
+      title: Hypothesis Test
+      enum: ["welch_t", "student_t", "mann_whitney_u"]
+      default: "welch_t"
+      description: Statistical test comparing group B vs group A per feature.
+    data_is_log2:
+      type: boolean
+      title: Input Values Are Already log2-Transformed
+      default: false
+      description: If true, log2FC = mean(B) - mean(A); otherwise log2((mean(B)+pseudo)/(mean(A)+pseudo)).
+    pseudocount:
+      type: number
+      title: Ratio Pseudocount (Linear Scale Only)
+      default: 0.000001
+      minimum: 0.0
+      maximum: 100.0
+      description: Small offset added before log2 ratio calculation on linear scale data.
+    fdr_alpha:
+      type: number
+      title: Benjamini-Hochberg FDR Threshold
+      default: 0.05
+      minimum: 0.0001
+      maximum: 0.5
+      description: Adjusted p-value cutoff defining statistical significance.
+    min_abs_log2fc:
+      type: number
+      title: Minimum |log2FC| Cutoff
+      default: 1.0
+      minimum: 0.0
+      maximum: 20.0
+      description: Minimum absolute log2 fold-change magnitude required for regulation call.
+  additionalProperties: false
+
+outputs:
+  - name: stats_summary
+    filename: stats_summary.json
+    format: json
+    role: metrics
+  - name: differential_results
+    filename: differential_results.csv
+    format: csv
+    role: table
+  - name: volcano_plot
+    filename: volcano_plot.plotly.json
+    format: json
+    role: visualization

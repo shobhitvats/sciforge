@@ -1,0 +1,58 @@
+apiVersion: sciplatform.io/v1alpha1
+kind: ScientificPlugin
+metadata:
+  key: compbio.variant_vcf_qc
+  version: 1.0.0
+  name: Variant Call QC, Ti/Tv Ratio & Chromosome Burden (VCF)
+  description: Clean-room VCF 4.x variant parser calculating SNP/Indel spectra, Transition/Transversion (Ti/Tv) ratio, QUAL filtering, and per-chromosome burden.
+  domain: computational_biology
+  license: Apache-2.0
+  validation:
+    level: 3
+    reference_dataset_ids: ["ref:vcf-giab-subset-v1"]
+
+runtime:
+  adapter: local_subprocess
+  image: "ghcr.io/sciplatform/compbio-variant-vcf-qc@sha256:cleanroom-v100"
+  entrypoint: ["python", "runner.py"]
+  resources:
+    default_cpus: 1
+    default_memory_mb: 512
+
+inputs:
+  - name: variants_vcf
+    label: Variant Call Format File (VCF / VCF.GZ)
+    formats: ["vcf"]
+    required: true
+    multiple: false
+
+parameters_schema:
+  type: object
+  properties:
+    min_qual:
+      type: number
+      title: Minimum Phred QUAL Threshold
+      default: 20.0
+      minimum: 0.0
+      maximum: 1000.0
+      description: Variants below this Phred score are flagged as low-quality.
+    pass_filter_only:
+      type: boolean
+      title: Require PASS or Unfiltered Status
+      default: false
+      description: Exclude variants whose FILTER field contains failure tags.
+  additionalProperties: false
+
+outputs:
+  - name: vcf_qc_summary
+    filename: vcf_qc_summary.json
+    format: json
+    role: metrics
+  - name: variant_table
+    filename: variant_metrics.csv
+    format: csv
+    role: table
+  - name: chrom_burden_plot
+    filename: chrom_burden.plotly.json
+    format: json
+    role: visualization

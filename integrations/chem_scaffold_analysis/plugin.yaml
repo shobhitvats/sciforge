@@ -1,0 +1,56 @@
+apiVersion: sciplatform.io/v1alpha1
+kind: ScientificPlugin
+metadata:
+  key: chem.scaffold_analysis
+  version: 1.0.0
+  name: Bemis-Murcko Scaffold Diversity & SMARTS Filter (SMILES/SDF/MOL)
+  description: Clean-room RDKit Murcko core extraction, generic cyclic frameworks, Fsp3 saturation, and optional SMARTS structural alert filtering.
+  domain: computational_chemistry
+  license: Apache-2.0
+  validation:
+    level: 3
+    reference_dataset_ids: ["ref:rdkit-murcko-series-v1"]
+
+runtime:
+  adapter: local_subprocess
+  image: "ghcr.io/sciplatform/chem-scaffold-analysis@sha256:cleanroom-v100"
+  entrypoint: ["python", "runner.py"]
+  resources:
+    default_cpus: 1
+    default_memory_mb: 512
+
+inputs:
+  - name: molecules_file
+    label: Compound Library (SMILES, SDF, or MOL)
+    formats: ["smiles", "sdf", "mol"]
+    required: true
+    multiple: false
+
+parameters_schema:
+  type: object
+  properties:
+    smarts_alert:
+      type: string
+      title: Custom SMARTS Alert Query
+      default: "[NX3][CX3]=[OX1]"
+      description: SMARTS substructure pattern flagged across compounds (default amide motif; replace with reactive alert if desired).
+    include_generic_framework:
+      type: boolean
+      title: Compute Generic Graph Framework
+      default: true
+      description: Also collapse atom types and bond orders to Bemis-Murcko carbon/single-bond frameworks.
+  additionalProperties: false
+
+outputs:
+  - name: scaffold_summary
+    filename: scaffold_summary.json
+    format: json
+    role: metrics
+  - name: scaffold_table
+    filename: murcko_scaffolds.csv
+    format: csv
+    role: table
+  - name: scaffold_plot
+    filename: scaffold_frequency.plotly.json
+    format: json
+    role: visualization

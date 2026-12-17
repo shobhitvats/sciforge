@@ -1,0 +1,65 @@
+[
+  {
+    "pdb_id": "1CRN",
+    "filename": "1CRN.pdb",
+    "source_url": "https://files.rcsb.org/download/1CRN.pdb",
+    "license": "CC0-1.0",
+    "retrieved_at": "2026-12-16T18:36:35.355982+00:00",
+    "byte_size": 49491,
+    "sha256": "42199a30a0701864a2a5cc76cd7f35cc544cd0e65fbcf63e03c166543249b811"
+  },
+  {
+    "pdb_id": "1CRN",
+    "filename": "1CRN.cif.gz",
+    "source_url": "https://files.rcsb.org/download/1CRN.cif.gz",
+    "license": "CC0-1.0",
+    "retrieved_at": "2026-12-16T18:36:35.355982+00:00",
+    "byte_size": 17580,
+    "sha256": "16602cc74cd75747fd48dca2c5f8a674e009bdb50ad521913469769c2bea3c86"
+  },
+  {
+    "pdb_id": "4HHB",
+    "filename": "4HHB.cif.gz",
+    "source_url": "https://files.rcsb.org/download/4HHB.cif.gz",
+    "license": "CC0-1.0",
+    "retrieved_at": "2026-12-16T18:36:35.355982+00:00",
+    "byte_size": 188755,
+    "sha256": "6f41c480c041388976352af8212da8c6fb6fad0c406fa2b84db12118892eb19b"
+  },
+  {
+    "pdb_id": "1UBQ",
+    "filename": "1UBQ.cif.gz",
+    "source_url": "https://files.rcsb.org/download/1UBQ.cif.gz",
+    "license": "CC0-1.0",
+    "retrieved_at": "2026-12-16T18:36:35.355982+00:00",
+    "byte_size": 26915,
+    "sha256": "b1a85fb2761c9d2e36734e48706645878036d6c848ebc386611a1957c697d6b3"
+  },
+  {
+    "pdb_id": "1BNA",
+    "filename": "1BNA.cif.gz",
+    "source_url": "https://files.rcsb.org/download/1BNA.cif.gz",
+    "license": "CC0-1.0",
+    "retrieved_at": "2026-12-16T18:36:35.355982+00:00",
+    "byte_size": 24717,
+    "sha256": "cebd6519f305e2c33203d095eb89b0943329a9ffac5fa47a7e410d3002d2df31"
+  },
+  {
+    "pdb_id": "3PTB",
+    "filename": "3PTB.cif.gz",
+    "source_url": "https://files.rcsb.org/download/3PTB.cif.gz",
+    "license": "CC0-1.0",
+    "retrieved_at": "2026-12-16T18:36:35.355982+00:00",
+    "byte_size": 54272,
+    "sha256": "86281a7d2c37f82793a01d110f63448129f74e02cec3b04dd38344715c746b29"
+  },
+  {
+    "pdb_id": "1TZY",
+    "filename": "1TZY.cif.gz",
+    "source_url": "https://files.rcsb.org/download/1TZY.cif.gz",
+    "license": "CC0-1.0",
+    "retrieved_at": "2026-12-16T18:36:35.355982+00:00",
+    "byte_size": 184079,
+    "sha256": "e62b5b8ce1c16d41b87cfd9e6ee4f5b220ce9355add3c0e4fb142fbb88869291"
+  }
+]

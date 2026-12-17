@@ -1,0 +1,21 @@
+services:
+  sciplatform:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile.oss
+    environment:
+      SCIPLATFORM_EDITION: oss
+      SCIPLATFORM_AUTH_MODE: local_single_user
+      SCIPLATFORM_SERVE_WEB_DIST: "true"
+      SCIPLATFORM_DATABASE_URL: sqlite:////app/data/sciplatform.db
+      SCIPLATFORM_STORAGE_DIR: /app/data/objects
+      SCIPLATFORM_WORKDIR_ROOT: /app/data/workdirs
+      SCIPLATFORM_CORS_ORIGINS: '["http://localhost:8000","http://127.0.0.1:8000","http://localhost:5173","http://127.0.0.1:5173"]'
+    ports:
+      - "8000:8000"
+    volumes:
+      - oss_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  oss_data:
