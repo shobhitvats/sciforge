@@ -29,6 +29,8 @@ EXCLUDE_REL_PATHS = {
     "docs/operations/risk-register.md",
     "docs/operations/security-checklist.md",
     "docs/operations/task-board.md",
+    "scripts/check_waitlist.py",
+    "scripts/sync_waitlist_excel.py",
     "applications/marketing",
     "assets/demo/sciforge-linkedin-demo.mp4",
     "assets/demo/sciforge-linkedin-hero.png",

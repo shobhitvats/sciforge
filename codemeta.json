@@ -1,0 +1,46 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "SciForge",
+  "version": "5.2.0",
+  "description": "Local-first, zero-login reproducible computational science workbench spanning Computational Biology, Chemistry, Physics, Materials Science, and Data Science with 16 benchmarked engines, 0-token local capability graph routing, and cryptographic Workflow Run RO-Crate (WRROC 1.1 + W3C PROV-O) provenance.",
+  "license": "https://spdx.org/licenses/Apache-2.0",
+  "codeRepository": "https://github.com/shobhitvats/sciforge",
+  "url": "https://sciforge.shobhitvats1122.workers.dev",
+  "issueTracker": "https://github.com/shobhitvats/sciforge/issues",
+  "programmingLanguage": [
+    "Python",
+    "TypeScript"
+  ],
+  "operatingSystem": [
+    "Linux",
+    "macOS",
+    "Windows"
+  ],
+  "runtimePlatform": [
+    "Python 3.12",
+    "Docker",
+    "Nextflow DSL2"
+  ],
+  "applicationCategory": "Scientific Computing",
+  "keywords": [
+    "reproducible-research",
+    "computational-biology",
+    "cheminformatics",
+    "materials-science",
+    "computational-physics",
+    "ro-crate",
+    "w3c-prov",
+    "nextflow",
+    "bioinformatics",
+    "open-science"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Shobhit Vats",
+      "familyName": "Sharma",
+      "@id": "https://shobhitvats.github.io/"
+    }
+  ]
+}
